@@ -18,3 +18,23 @@ def get_vector_store(collection_name: str = "tenders"):
         persist_directory=CHROMA_PATH
     )
     return vector_store
+
+
+_COLLECTION_MAP = {
+    "tender": "tenders",
+    "tenders": "tenders",
+    "bid": "bidders",
+    "bidder": "bidders",
+    "bidders": "bidders",
+}
+
+
+def document_exists(document_id: str, doc_type: str) -> bool:
+    """Return True if at least one chunk is stored for document_id in doc_type."""
+    collection_name = _COLLECTION_MAP.get(doc_type.lower())
+    if collection_name is None:
+        raise ValueError(f"Unsupported doc_type: {doc_type}")
+
+    store = get_vector_store(collection_name=collection_name)
+    found = store._collection.get(where={"document_id": document_id}, limit=1)
+    return len(found.get("ids") or []) > 0

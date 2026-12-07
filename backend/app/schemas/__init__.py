@@ -16,6 +16,25 @@ from app.schemas.audit import (
     BatchAuditRequest,
     BatchAuditResult,
 )
+from app.schemas.pipeline import (
+    JobState,
+    CriterionStatus,
+    Decision,
+    Evaluation,
+    Audit,
+    CriterionResult,
+    JobRecord,
+)
+from app.schemas.api import (
+    EvaluateRequest,
+    JobCreated,
+    CriterionError,
+    JobProgress,
+    EvidenceOut,
+    AuditOut,
+    CriterionOut,
+    ResultsResponse,
+)
 
 __all__ = [
     "Category",
@@ -34,4 +53,19 @@ __all__ = [
     "AuditSingleRequest",
     "BatchAuditRequest",
     "BatchAuditResult",
+    "JobState",
+    "CriterionStatus",
+    "Decision",
+    "Evaluation",
+    "Audit",
+    "CriterionResult",
+    "JobRecord",
+    "EvaluateRequest",
+    "JobCreated",
+    "CriterionError",
+    "JobProgress",
+    "EvidenceOut",
+    "AuditOut",
+    "CriterionOut",
+    "ResultsResponse",
 ]

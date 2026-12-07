@@ -12,6 +12,13 @@ from app.services.agents.auditor import (
     audit_batch,
     verify_quotes,
 )
+from app.services.agents.adapters import (
+    CriteriaAdapter,
+    RetrieverAdapter,
+    EvaluatorAdapter,
+    AuditorAdapter,
+)
+from app.services.agents.pipeline import EvaluationPipeline
 
 __all__ = [
     "extract_criteria",
@@ -22,4 +29,9 @@ __all__ = [
     "audit_evaluation",
     "audit_batch",
     "verify_quotes",
+    "CriteriaAdapter",
+    "RetrieverAdapter",
+    "EvaluatorAdapter",
+    "AuditorAdapter",
+    "EvaluationPipeline",
 ]

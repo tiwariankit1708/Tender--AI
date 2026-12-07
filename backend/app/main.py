@@ -1,21 +1,40 @@
+from contextlib import asynccontextmanager
+import logging
 import os
 from pathlib import Path
 import pymupdf
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_core.documents import Document
+from app.core.deps import get_job_store
 from app.services import vectorstore
 from app.services import chunker
 from app.services import retriever
-from app.routers import chat, criteria, evaluation, audit
+from app.routers import chat, criteria, evaluation, audit, evaluate, jobs
 
-app = FastAPI(title="Tender AI API")
+log = logging.getLogger(__name__)
 
-# --- Day 6, 7, 9 & 10: LLM chat, criteria, evaluation & audit routers ---
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    orphaned = get_job_store().mark_orphans_paused()
+    if orphaned:
+        log.warning(
+            "%d job(s) were running when the server stopped; marked paused",
+            orphaned,
+        )
+    yield
+
+
+app = FastAPI(title="Tender AI API", lifespan=lifespan)
+
+# --- Day 6, 7, 9, 10 & 12: LLM chat, criteria, evaluation, audit & jobs routers ---
 app.include_router(chat.router)
 app.include_router(criteria.router)
 app.include_router(evaluation.router)
 app.include_router(audit.router)
+app.include_router(evaluate.router)
+app.include_router(jobs.router)
 
 # --- CORS middleware (from Day 1) ---
 app.add_middleware(

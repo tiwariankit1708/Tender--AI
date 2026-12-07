@@ -3,7 +3,7 @@ import urllib.request
 import json
 
 
-def search(query: str, top_k: int = 5):
+def search(query: str, top_k: int = 3):
     """Sends a query to the /search endpoint and returns the parsed JSON response."""
     payload = json.dumps({"query": query, "top_k": top_k}).encode("utf-8")
 

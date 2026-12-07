@@ -22,6 +22,15 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 2048
     llm_timeout: int = 90
 
+    # Day 11 & 12: Pipeline & Job storage settings
+    job_dir: str = "data/jobs"
+    pipeline_concurrency: int = 2
+
+    @property
+    def resolved_job_dir(self) -> Path:
+        path = Path(self.job_dir)
+        return path if path.is_absolute() else BACKEND_DIR.parent / path
+
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
         extra="ignore",

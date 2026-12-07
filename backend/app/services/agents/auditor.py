@@ -28,7 +28,8 @@ from app.schemas.audit import (
     AuditRecord,
     BatchAuditResult,
 )
-from app.services.llm import get_llm
+from app.core.exceptions import AllProvidersFailedError
+from app.services.llm import LLMError, get_llm
 
 
 # ---------------------------------------------------------------------------
@@ -288,6 +289,8 @@ def _llm_audit(
             timestamp=ts,
         )
 
+    except (LLMError, AllProvidersFailedError):
+        raise
     except Exception as exc:
         # LLM formatting failure — safe fallback
         return AuditRecord(
